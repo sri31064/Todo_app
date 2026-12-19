@@ -24,6 +24,7 @@ interface TeamViewProps {
   onToggle: (id: string, done: boolean) => void
   onRename: (id: string, title: string) => void
   onDelete: (id: string) => void
+  onSetCompletionDate: (id: string, completionDate: string | null) => void
   onAddSubtask: (taskId: string, title: string) => void
   onToggleSubtask: (taskId: string, subtaskId: string, done: boolean) => void
   onDeleteSubtask: (taskId: string, subtaskId: string) => void
@@ -71,6 +72,7 @@ export function TeamView({
   onToggle,
   onRename,
   onDelete,
+  onSetCompletionDate,
   onAddSubtask,
   onToggleSubtask,
   onDeleteSubtask,
@@ -215,6 +217,7 @@ export function TeamView({
               onToggle={onToggle}
               onRename={onRename}
               onDelete={onDelete}
+              onSetCompletionDate={onSetCompletionDate}
               onAddSubtask={onAddSubtask}
               onToggleSubtask={onToggleSubtask}
               onDeleteSubtask={onDeleteSubtask}
@@ -283,6 +286,7 @@ export function TeamView({
                         onToggle={noop}
                         onRename={noop}
                         onDelete={noop}
+                        onSetCompletionDate={noop}
                         onAddSubtask={noop}
                         onToggleSubtask={noop}
                         onDeleteSubtask={noop}

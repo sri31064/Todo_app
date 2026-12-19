@@ -14,6 +14,7 @@ import { Toast } from './components/Toast'
 import { Toolbar } from './components/Toolbar'
 import { useTheme } from './hooks/useTheme'
 import { useToast } from './hooks/useToast'
+import { isoToday } from './lib/date'
 import {
   ApiError,
   api,
@@ -676,7 +677,12 @@ export default function App() {
     setTasks((current) =>
       current.map((task) =>
         task.id === id
-          ? { ...task, done, completedAt: done ? Date.now() : null }
+          ? {
+              ...task,
+              done,
+              completedAt: done ? Date.now() : null,
+              completionDate: done ? task.completionDate ?? isoToday() : null,
+            }
           : task,
       ),
     )
@@ -685,6 +691,14 @@ export default function App() {
   function handleRename(id: string, title: string) {
     setTasks((current) =>
       current.map((task) => (task.id === id ? { ...task, title } : task)),
+    )
+  }
+
+  function handleCompletionDate(id: string, completionDate: string | null) {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === id ? { ...task, completionDate } : task,
+      ),
     )
   }
 
@@ -846,11 +860,16 @@ export default function App() {
       ...task,
       done,
       completedAt: done ? Date.now() : null,
+      completionDate: done ? task.completionDate ?? isoToday() : null,
     }))
   }
 
   function handleTeamRename(id: string, title: string) {
     updateTeamTaskLocal(id, (task) => ({ ...task, title }))
+  }
+
+  function handleTeamCompletionDate(id: string, completionDate: string | null) {
+    updateTeamTaskLocal(id, (task) => ({ ...task, completionDate }))
   }
 
   function handleTeamAddSubtask(taskId: string, title: string) {
@@ -1310,6 +1329,7 @@ export default function App() {
             onToggle={handleTeamToggle}
             onRename={handleTeamRename}
             onDelete={handleTeamDelete}
+            onSetCompletionDate={handleTeamCompletionDate}
             onAddSubtask={handleTeamAddSubtask}
             onToggleSubtask={handleTeamToggleSubtask}
             onDeleteSubtask={handleTeamDeleteSubtask}
@@ -1345,6 +1365,7 @@ export default function App() {
                 onToggle={handleToggle}
                 onRename={handleRename}
                 onDelete={handleDelete}
+                onSetCompletionDate={handleCompletionDate}
                 onAddSubtask={handleAddSubtask}
                 onToggleSubtask={handleToggleSubtask}
                 onDeleteSubtask={handleDeleteSubtask}

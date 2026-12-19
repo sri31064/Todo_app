@@ -25,6 +25,7 @@ export interface Task {
   subcategory: Subcategory
   createdAt: number
   completedAt: number | null
+  completionDate: string | null
   subtasks: Subtask[]
   comments: TaskComment[]
   teamId?: string | null

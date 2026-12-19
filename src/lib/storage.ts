@@ -82,6 +82,7 @@ function toTask(value: unknown): Task | null {
       typeof item.completedAt === 'number' && Number.isFinite(item.completedAt)
         ? item.completedAt
         : null,
+    completionDate: isISODate(item.completionDate) ? item.completionDate : null,
     subtasks: Array.isArray(item.subtasks)
       ? item.subtasks.map(toSubtask).filter((subtask): subtask is Subtask => subtask !== null)
       : [],

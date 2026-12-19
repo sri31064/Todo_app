@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { describeDue, formatTimestamp } from '../lib/date'
+import { describeDue, formatDueDate, formatTimestamp } from '../lib/date'
 import { capitalizePriority, categoryLabel, getSubtaskProgress, subcategoryLabel } from '../lib/tasks'
 import type { Task } from '../types'
 import { ChevronDownIcon, PencilIcon, TrashIcon } from './icons'
@@ -14,6 +14,7 @@ interface TaskItemProps {
   onToggle: (id: string, done: boolean) => void
   onRename: (id: string, title: string) => void
   onDelete: (id: string) => void
+  onSetCompletionDate: (id: string, completionDate: string | null) => void
   onAddSubtask: (taskId: string, title: string) => void
   onToggleSubtask: (taskId: string, subtaskId: string, done: boolean) => void
   onDeleteSubtask: (taskId: string, subtaskId: string) => void
@@ -29,6 +30,7 @@ export function TaskItem({
   onToggle,
   onRename,
   onDelete,
+  onSetCompletionDate,
   onAddSubtask,
   onToggleSubtask,
   onDeleteSubtask,
@@ -143,7 +145,12 @@ export function TaskItem({
             )}
             {task.done && (
               <span className="chip completed-chip">
-                Completed{task.completedAt ? ` ${formatTimestamp(task.completedAt)}` : ''}
+                Completed
+                {task.completionDate
+                  ? ` ${formatDueDate(task.completionDate)}`
+                  : task.completedAt
+                    ? ` ${formatTimestamp(task.completedAt)}`
+                    : ''}
               </span>
             )}
             {task.comments.length > 0 && (
@@ -232,6 +239,7 @@ export function TaskItem({
         hidden={!detailsOpen}
         task={task}
         readOnly={readOnly}
+        onSetCompletionDate={onSetCompletionDate}
         onAddSubtask={onAddSubtask}
         onToggleSubtask={onToggleSubtask}
         onDeleteSubtask={onDeleteSubtask}
