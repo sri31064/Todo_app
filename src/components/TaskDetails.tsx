@@ -16,6 +16,7 @@ interface TaskDetailsProps {
   hidden: boolean
   task: Task
   readOnly?: boolean
+  onSetCompletionDate: (id: string, completionDate: string | null) => void
   onAddSubtask: (taskId: string, title: string) => void
   onToggleSubtask: (taskId: string, subtaskId: string, done: boolean) => void
   onDeleteSubtask: (taskId: string, subtaskId: string) => void
@@ -28,6 +29,7 @@ export function TaskDetails({
   hidden,
   task,
   readOnly = false,
+  onSetCompletionDate,
   onAddSubtask,
   onToggleSubtask,
   onDeleteSubtask,
@@ -85,12 +87,27 @@ export function TaskDetails({
                 : 'Pending'}
           </span>
         </div>
-        {task.completionReason && (
-          <div className="details-fact details-fact-reason">
-            <span className="details-label">Reason for delay or early completion</span>
-            <span className="details-value">{task.completionReason}</span>
-          </div>
-        )}
+        <div className={task.done ? 'details-fact is-complete' : 'details-fact'}>
+          <label className="details-label" htmlFor={`${id}-completion-date`}>
+            Completion date
+          </label>
+          {readOnly ? (
+            <span className="details-value">
+              {task.completionDate ? formatDueDate(task.completionDate) : '—'}
+            </span>
+          ) : (
+            <input
+              id={`${id}-completion-date`}
+              className="details-date-input"
+              type="date"
+              aria-label="Completion date"
+              value={task.completionDate ?? ''}
+              onChange={(event) =>
+                onSetCompletionDate(task.id, event.target.value || null)
+              }
+            />
+          )}
+        </div>
       </div>
 
       <section aria-labelledby={`${id}-parts-title`}>

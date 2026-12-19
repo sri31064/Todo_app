@@ -87,7 +87,7 @@ export function createTask(input: NewTask): Task {
     subcategory: input.subcategory,
     createdAt: Date.now(),
     completedAt: null,
-    completionReason: null,
+    completionDate: null,
     subtasks: [],
     comments: [],
   }

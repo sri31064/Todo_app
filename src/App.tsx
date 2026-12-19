@@ -15,6 +15,7 @@ import { Toast } from './components/Toast'
 import { Toolbar } from './components/Toolbar'
 import { useTheme } from './hooks/useTheme'
 import { useToast } from './hooks/useToast'
+import { isoToday } from './lib/date'
 import {
   ApiError,
   api,
@@ -678,21 +679,31 @@ export default function App() {
   }
 
   function handleToggle(id: string, done: boolean) {
-    if (done) {
-      setCompletion({ id, team: false })
-      return
-    }
-    updateTask(id, (task) => ({
-      ...task,
-      done: false,
-      completedAt: null,
-      completionReason: null,
-    }))
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === id
+          ? {
+              ...task,
+              done,
+              completedAt: done ? Date.now() : null,
+              completionDate: done ? task.completionDate ?? isoToday() : null,
+            }
+          : task,
+      ),
+    )
   }
 
   function handleRename(id: string, title: string) {
     setTasks((current) =>
       current.map((task) => (task.id === id ? { ...task, title } : task)),
+    )
+  }
+
+  function handleCompletionDate(id: string, completionDate: string | null) {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === id ? { ...task, completionDate } : task,
+      ),
     )
   }
 
@@ -856,9 +867,9 @@ export default function App() {
     }
     updateTeamTaskLocal(id, (task) => ({
       ...task,
-      done: false,
-      completedAt: null,
-      completionReason: null,
+      done,
+      completedAt: done ? Date.now() : null,
+      completionDate: done ? task.completionDate ?? isoToday() : null,
     }))
   }
 
@@ -887,6 +898,10 @@ export default function App() {
 
   function handleTeamRename(id: string, title: string) {
     updateTeamTaskLocal(id, (task) => ({ ...task, title }))
+  }
+
+  function handleTeamCompletionDate(id: string, completionDate: string | null) {
+    updateTeamTaskLocal(id, (task) => ({ ...task, completionDate }))
   }
 
   function handleTeamAddSubtask(taskId: string, title: string) {
@@ -1352,6 +1367,7 @@ export default function App() {
             onToggle={handleTeamToggle}
             onRename={handleTeamRename}
             onDelete={handleTeamDelete}
+            onSetCompletionDate={handleTeamCompletionDate}
             onAddSubtask={handleTeamAddSubtask}
             onToggleSubtask={handleTeamToggleSubtask}
             onDeleteSubtask={handleTeamDeleteSubtask}
@@ -1387,6 +1403,7 @@ export default function App() {
                 onToggle={handleToggle}
                 onRename={handleRename}
                 onDelete={handleDelete}
+                onSetCompletionDate={handleCompletionDate}
                 onAddSubtask={handleAddSubtask}
                 onToggleSubtask={handleToggleSubtask}
                 onDeleteSubtask={handleDeleteSubtask}
