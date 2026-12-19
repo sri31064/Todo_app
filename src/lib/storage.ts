@@ -3,6 +3,7 @@ import { isISODate } from './date'
 import {
   createId,
   MAX_COMMENT_LENGTH,
+  MAX_COMPLETION_REASON_LENGTH,
   MAX_SUBTASK_LENGTH,
   MAX_TITLE_LENGTH,
   parseCategory,
